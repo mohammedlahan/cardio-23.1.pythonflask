@@ -1,0 +1,17 @@
+# Dataset folder
+main dataset/
+
+# Virtual environment
+.venv/
+
+# Uploads
+uploads/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,164 @@
+﻿py : WARNING: All log messages before 
+absl::InitializeLog() is called are written to STDERR
+At line:1 char:1
++ py evaluate_model.py 2>&1 | Out-File -FilePath 
+"evaluation_results.tx ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNIN    
+G: All lo...itten to STDERR:String) [], RemoteE    
+xception
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+I0000 00:00:1773362560.570952   14488 port.cc:153] 
+oneDNN custom operations are on. You may see slightly 
+different numerical results due to floating-point 
+round-off errors from different computation orders. To 
+turn them off, set the environment variable 
+`TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() 
+is called are written to STDERR
+I0000 00:00:1773362562.495462   14488 port.cc:153] 
+oneDNN custom operations are on. You may see slightly 
+different numerical results due to floating-point 
+round-off errors from different computation orders. To 
+turn them off, set the environment variable 
+`TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1773362564.314081   14488 
+cpu_feature_guard.cc:227] This TensorFlow binary is 
+optimized to use available CPU instructions in 
+performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 
+AVX AVX2 AVX_VNNI FMA, in other operations, rebuild 
+TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:TensorFlow GPU support is not 
+available on native Windows for TensorFlow >= 2.11. Even 
+if CUDA/cuDNN are installed, GPU will not be used. 
+Please use WSL2 or the TensorFlow-DirectML plugin.
+WARNING:absl:Compiled the loaded model, but the compiled 
+metrics have yet to be built. `model.compile_metrics` 
+will be empty until you train or evaluate the model.
+Classes: ['Healthy', 'Heart Attack', 'Mild Disease', 'Moderate Disease', 'Severe Disease']
+
+Loading trained model...
+Model loaded successfully. Input shape: (None, 224, 224, 3)
+
+Loading all images from dataset...
+
+  Loading Healthy: 1805 images...
+  Loading Heart Attack: 295 images...
+  Loading Mild Disease: 370 images...
+  Loading Moderate Disease: 999 images...
+  Loading Severe Disease: 193 images...
+
+Total images loaded: 3662
+
+Running predictions on 3662 images...
+
+
+[1m 1/58[0m [37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m2:35[0m 3s/step
+[1m 2/58[0m [37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m45s[0m 815ms/step
+[1m 3/58[0m [32mΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m43s[0m 792ms/step
+[1m 4/58[0m [32mΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m42s[0m 792ms/step
+[1m 5/58[0m [32mΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m42s[0m 794ms/step
+[1m 6/58[0m [32mΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m41s[0m 792ms/step
+[1m 7/58[0m [32mΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m40s[0m 792ms/step
+[1m 8/58[0m [32mΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m39s[0m 793ms/step
+[1m 9/58[0m [32mΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m38s[0m 793ms/step
+[1m10/58[0m [32mΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m38s[0m 793ms/step
+[1m11/58[0m [32mΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m37s[0m 794ms/step
+[1m12/58[0m [32mΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m36s[0m 794ms/step
+[1m13/58[0m [32mΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m35s[0m 793ms/step
+[1m14/58[0m [32mΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m34s[0m 792ms/step
+[1m15/58[0m [32mΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m34s[0m 791ms/step
+[1m16/58[0m [32mΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m33s[0m 791ms/step
+[1m17/58[0m [32mΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m32s[0m 791ms/step
+[1m18/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m31s[0m 791ms/step
+[1m19/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m30s[0m 793ms/step
+[1m20/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m30s[0m 793ms/step
+[1m21/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m29s[0m 793ms/step
+[1m22/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m28s[0m 804ms/step
+[1m23/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m28s[0m 804ms/step
+[1m24/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m27s[0m 803ms/step
+[1m25/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m26s[0m 803ms/step
+[1m26/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m25s[0m 802ms/step
+[1m27/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m24s[0m 802ms/step
+[1m28/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m24s[0m 802ms/step
+[1m29/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m23s[0m 802ms/step
+[1m30/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m22s[0m 801ms/step
+[1m31/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m21s[0m 801ms/step
+[1m32/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m20s[0m 801ms/step
+[1m33/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m20s[0m 800ms/step
+[1m34/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m19s[0m 801ms/step
+[1m35/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m18s[0m 801ms/step
+[1m36/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m17s[0m 801ms/step
+[1m37/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m16s[0m 801ms/step
+[1m38/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m16s[0m 801ms/step
+[1m39/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m15s[0m 800ms/step
+[1m40/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m14s[0m 800ms/step
+[1m41/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m13s[0m 800ms/step
+[1m42/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m12s[0m 799ms/step
+[1m43/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöüΓöü[0m [1m11s[0m 799ms/step
+[1m44/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöü[0m [1m11s[0m 799ms/step
+[1m45/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöü[0m [1m10s[0m 799ms/step
+[1m46/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöüΓöü[0m [1m9s[0m 800ms/step 
+[1m47/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöü[0m [1m8s[0m 800ms/step
+[1m48/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöü[0m [1m7s[0m 799ms/step
+[1m49/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöüΓöü[0m [1m7s[0m 799ms/step
+[1m50/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöü[0m [1m6s[0m 801ms/step
+[1m51/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöü[0m [1m5s[0m 801ms/step
+[1m52/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöüΓöü[0m [1m4s[0m 801ms/step
+[1m53/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöü[0m [1m4s[0m 802ms/step
+[1m54/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöü[0m [1m3s[0m 805ms/step
+[1m55/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöüΓöü[0m [1m2s[0m 804ms/step
+[1m56/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöü[0m [1m1s[0m 804ms/step
+[1m57/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37mΓöü[0m [1m0s[0m 804ms/step
+[1m58/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37m[0m [1m0s[0m 800ms/step
+[1m58/58[0m [32mΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöüΓöü[0m[37m[0m [1m48s[0m 801ms/step
+
+=================================================================
+  CARDIOPREDICT -- MODEL EVALUATION RESULTS (ALL CLASSES)
+=================================================================
+
+  Overall Accuracy: 78.73%
+
+  Per-Class Report:
+-----------------------------------------------------------------
+                  precision    recall  f1-score   support
+
+         Healthy     0.9692    0.9767    0.9730      1805
+    Heart Attack     0.5075    0.5729    0.5382       295
+    Mild Disease     0.5435    0.7432    0.6279       370
+Moderate Disease     0.7804    0.5726    0.6605       999
+  Severe Disease     0.3838    0.5389    0.4483       193
+
+        accuracy                         0.7873      3662
+       macro avg     0.6369    0.6809    0.6496      3662
+    weighted avg     0.8066    0.7873    0.7902      3662
+
+  Confusion Matrix:
+-----------------------------------------------------------------
+                           Healthy  Heart At  Mild Dis  Moderate  Severe D
+  Healthy                     1763         2        36         2         2
+  Heart Attack                   5       169        23        66        32
+  Mild Disease                  24        14       275        47        10
+  Moderate Disease              26       112       166       572       123
+  Severe Disease                 1        36         6        46       104
+=================================================================
+
+  Per-Class Accuracy:
+   Healthy                :  1805 images |  1763 correct | 97.7%
+   Heart Attack           :   295 images |   169 correct | 57.3%
+   Mild Disease           :   370 images |   275 correct | 74.3%
+   Moderate Disease       :   999 images |   572 correct | 57.3%
+   Severe Disease         :   193 images |   104 correct | 53.9%
+
+=================================================================
+  Interpretation:
+   - Diagonal = Correctly classified  [CORRECT]
+   - Off-diagonal = Misclassified     [WRONG]
+=================================================================
+
+  Confusion matrix chart saved to:
+  c:\Users\moham\OneDrive\Desktop\cardio (3)\cardio-23.1.pythonflask\confusion_matrix.png
+
+Evaluation complete.

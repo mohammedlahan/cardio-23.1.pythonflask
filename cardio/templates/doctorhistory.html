@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction History - CardioPredict</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'sans-serif'] },
+          colors: { 
+            medical: { 
+              primary: '#4f46e5', 
+              secondary: '#6366f1', 
+              text: '#1e293b',    
+              muted: '#64748b'    
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-600 font-sans h-screen flex overflow-hidden selection:bg-indigo-100 selection:text-indigo-700">
+
+  <aside class="w-64 bg-white border-r border-slate-200 flex flex-col z-20 shadow-sm shrink-0">
+    <div class="h-20 flex items-center px-8 border-b border-slate-100">
+      <a href="{{ url_for('home') }}" class="font-bold text-xl text-slate-800 tracking-tight flex items-center gap-2">
+        <div class="w-2 h-8 bg-indigo-600 rounded-full"></div>
+        CardioPredict
+      </a>
+    </div>
+
+    <nav class="flex-1 px-4 py-6 space-y-2">
+      <a href="{{ url_for('doctordashboard') }}" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 rounded-xl transition-colors font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+        Dashboard
+      </a>
+      <a href="{{ url_for('patientregister') }}" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 rounded-xl transition-colors font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+        Register Patient
+      </a>
+      <a href="{{ url_for('uploadimage') }}" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 rounded-xl transition-colors font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+        Upload Scan
+      </a>
+      
+      <a href="{{ url_for('doctorhistory') }}" class="flex items-center gap-3 px-4 py-3 bg-indigo-50 text-indigo-700 rounded-xl border border-indigo-100 font-semibold shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+        History & Logs
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-slate-100">
+      <a href="{{ url_for('doctorprofile') }}" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:bg-slate-100 transition">
+        <div class="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-500/20 shrink-0">
+          {{ doctor_name[0] if doctor_name else 'D' }}
+        </div>
+        <div class="flex-1 overflow-hidden">
+          <h4 class="text-sm font-bold text-slate-800 truncate">Dr. {{ doctor_name }}</h4>
+          <p class="text-xs text-slate-500 truncate">Cardiologist</p>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col relative overflow-hidden bg-slate-50">
+    
+    <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-8 shadow-sm z-10 shrink-0">
+      <div class="flex items-center gap-4">
+        <a href="{{ url_for('doctordashboard') }}" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-indigo-600 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        </a>
+        <div>
+          <h1 class="text-2xl font-bold text-slate-800">Prediction History</h1>
+          <p class="text-sm text-slate-500">Archive of all past AI risk assessments.</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="px-4 py-2 bg-slate-50 rounded-lg border border-slate-200 text-sm text-slate-600 font-medium shadow-sm">
+          <span id="currentDate"></span>
+        </div>
+        <button onclick="logout()" class="text-xs font-bold text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 px-4 py-2 rounded-lg transition border border-red-100">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto no-scrollbar p-8">
+      
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+        <div class="relative w-full md:w-96">
+            <input type="text" id="searchInput" onkeyup="filterHistory()" placeholder="Search by ID or Patient Name..." 
+                   class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none text-sm text-slate-600 shadow-sm transition-all">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        </div>
+        
+        <div class="flex gap-2">
+            <select id="riskFilter" onchange="filterHistory()" class="px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-600 focus:outline-none shadow-sm cursor-pointer hover:border-indigo-300">
+                <option value="all">All Risks</option>
+                <option value="high">High Risk</option>
+                <option value="moderate">Moderate</option>
+                <option value="low">Low Risk</option>
+            </select>
+            <button class="px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-500 hover:text-indigo-600 hover:border-indigo-300 shadow-sm transition-all" onclick="window.location.reload();">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+            </button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-slate-600" id="historyTable">
+            <thead class="bg-slate-50 text-xs uppercase font-semibold text-slate-500">
+              <tr>
+                <th class="px-6 py-4">Patient ID</th>
+                <th class="px-6 py-4">Status / Risk</th>
+                <th class="px-6 py-4">Confidence</th>
+                <th class="px-6 py-4">Scan Date</th>
+                <th class="px-6 py-4 text-right">Report</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              
+              {% if records %}
+                {% for record in records %}
+                <tr class="hover:bg-slate-50 transition-colors record-row" data-risk="{{ record['risk'].lower() }}">
+                  <td class="px-6 py-4">
+                    <div class="font-bold text-slate-900 patient-id">{{ record['patient_id'] }}</div>
+                    {% if record['first_name'] and record['last_name'] %}
+                      <div class="text-[11px] text-slate-500 font-medium mt-0.5 patient-name">{{ record['first_name'] }} {{ record['last_name'] }}</div>
+                    {% endif %}
+                  </td>
+                  
+                  <td class="px-6 py-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border
+                      {% if 'high' in record['risk'].lower() or 'severe' in record['risk'].lower() %} bg-red-100 text-red-700 border-red-200
+                      {% elif 'moderate' in record['risk'].lower() or 'at risk' in record['risk'].lower() %} bg-orange-100 text-orange-700 border-orange-200
+                      {% else %} bg-green-100 text-green-700 border-green-200 {% endif %}">
+                      
+                      <span class="w-1.5 h-1.5 rounded-full 
+                        {% if 'high' in record['risk'].lower() or 'severe' in record['risk'].lower() %} bg-red-500 animate-pulse
+                        {% elif 'moderate' in record['risk'].lower() or 'at risk' in record['risk'].lower() %} bg-orange-500
+                        {% else %} bg-green-500 {% endif %}">
+                      </span>
+                      {{ record['risk']|capitalize }}
+                    </span>
+                  </td>
+                  
+                  <td class="px-6 py-4 font-mono text-slate-800">{{ record['confidence'] }}</td>
+                  <td class="px-6 py-4 text-slate-500">{{ record['created_at'] }}</td>
+                  <td class="px-6 py-4 text-right">
+                    <a href="{{ url_for('diagnosisresult', record_id=record['id']) }}" class="text-indigo-600 hover:text-white font-bold text-xs bg-indigo-50 hover:bg-indigo-600 px-4 py-2 rounded-lg transition inline-flex items-center gap-1.5 border border-indigo-100">
+                      View Details
+                    </a>
+                  </td>
+                </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="5" class="px-6 py-12 text-center text-slate-400">
+                    <div class="flex flex-col items-center justify-center">
+                      <svg class="w-10 h-10 text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                      <span class="font-medium">No prediction history available yet.</span>
+                    </div>
+                  </td>
+                </tr>
+              {% endif %}
+
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between bg-slate-50/50">
+            <span class="text-xs text-slate-500" id="resultCount">Showing {{ records|length }} results</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', dateOptions);
+
+    function logout() {
+      if (confirm("End session?")) {
+        window.location.href = "{{ url_for('logout') }}";
+      }
+    }
+
+    // SEARCH & FILTER LOGIC
+    function filterHistory() {
+        const searchInput = document.getElementById("searchInput").value.toUpperCase();
+        const riskFilter = document.getElementById("riskFilter").value.toLowerCase();
+        const rows = document.querySelectorAll(".record-row");
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const patientId = row.querySelector(".patient-id").textContent.toUpperCase();
+            const patientNameEl = row.querySelector(".patient-name");
+            const patientName = patientNameEl ? patientNameEl.textContent.toUpperCase() : "";
+            const rowRisk = row.getAttribute("data-risk");
+            
+            const matchesSearch = patientId.indexOf(searchInput) > -1 || patientName.indexOf(searchInput) > -1;
+            const matchesRisk = riskFilter === "all" || rowRisk.includes(riskFilter);
+
+            if (matchesSearch && matchesRisk) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        document.getElementById("resultCount").textContent = `Showing ${visibleCount} results`;
+    }
+  </script>
+
+</body>
+</html>

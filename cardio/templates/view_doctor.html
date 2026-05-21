@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Doctor Details - CardioPredict</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: { 
+            admin: { dark: '#0f172a', primary: '#3b82f6', accent: '#f59e0b' } 
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-slate-50 text-slate-600 font-sans h-screen flex overflow-hidden">
+
+  <aside class="w-72 bg-admin-dark text-white flex flex-col z-20 shadow-2xl shrink-0">
+    <div class="h-24 flex items-center px-8 border-b border-slate-800">
+      <a href="{{ url_for('home') }}" class="font-bold text-2xl tracking-tight flex items-center gap-3 text-white">
+        <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+        </div>
+        CardioPredict
+      </a>
+    </div>
+    
+    <nav class="flex-1 px-4 py-8 space-y-2">
+      <div class="px-4 mb-2 text-xs font-bold text-slate-500 uppercase tracking-widest">Main Menu</div>
+      <a href="{{ url_for('admindashboard') }}" class="flex items-center gap-3 px-4 py-4 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-all font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+        Dashboard
+      </a>
+      <a href="{{ url_for('admindashboard') }}" class="flex items-center gap-3 px-4 py-4 bg-blue-600/10 text-blue-400 rounded-xl border border-blue-600/20 font-semibold shadow-inner">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        User Management
+      </a>
+    </nav>
+  </aside>
+
+  <main class="flex-1 flex flex-col relative overflow-hidden bg-slate-50">
+    
+    <header class="h-24 bg-white border-b border-slate-200 flex items-center px-10 shadow-sm z-10 gap-4 shrink-0">
+      <a href="{{ url_for('admindashboard') }}" class="text-slate-400 hover:text-blue-500 transition-colors bg-slate-50 hover:bg-blue-50 p-2 rounded-lg border border-slate-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      </a>
+      <div>
+        <h1 class="text-2xl font-bold text-slate-800">Review Application</h1>
+        <p class="text-sm text-slate-500 font-medium">Verify credentials before granting platform access.</p>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto p-10">
+      
+      <div class="max-w-7xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+        
+        <div class="bg-slate-800 px-8 py-5 flex justify-between items-center shrink-0">
+          <div>
+            <h2 class="text-xl font-bold text-white tracking-wide">Doctor Details: {{ doc['name'] }}</h2>
+          </div>
+          
+          {% if doc['status'] == 'approved' %}
+            <span class="px-4 py-1.5 bg-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest rounded-lg border border-emerald-500/30">
+              Approved / Active
+            </span>
+          {% else %}
+            <span class="px-4 py-1.5 bg-yellow-500/20 text-yellow-300 text-xs font-bold uppercase tracking-widest rounded-lg border border-yellow-500/30">
+              Verification Pending
+            </span>
+          {% endif %}
+        </div>
+
+        <div class="p-8 flex flex-col lg:flex-row gap-10">
+          
+          <div class="w-full lg:w-5/12 space-y-8">
+            
+            <div>
+              <h3 class="text-xs font-bold text-indigo-600 uppercase tracking-widest border-b border-slate-100 pb-2 mb-4">Personal Information</h3>
+              <div class="space-y-4">
+                <div>
+                  <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Full Name</p>
+                  <p class="text-base font-bold text-slate-800">{{ doc['name'] }}</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Gender</p>
+                    <p class="text-sm font-semibold text-slate-700">{{ doc['gender'] or 'Not Provided' }}</p>
+                  </div>
+                  <div>
+                    <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Phone Number</p>
+                    <p class="text-sm font-semibold text-slate-700">{{ doc['phone'] or 'Not Provided' }}</p>
+                  </div>
+                </div>
+                <div>
+                  <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Email Address</p>
+                  <p class="text-sm font-semibold text-slate-700">{{ doc['email'] }}</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-bold text-indigo-600 uppercase tracking-widest border-b border-slate-100 pb-2 mb-4">Medical Credentials</h3>
+              <div class="space-y-4">
+                <div>
+                  <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Qualification</p>
+                  <p class="text-sm font-semibold text-slate-800 bg-slate-100 inline-block px-3 py-1 rounded-md border border-slate-200">{{ doc['qualification'] or 'Not Provided' }}</p>
+                </div>
+                <div>
+                  <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Specialization</p>
+                  <p class="text-base font-semibold text-slate-800">{{ doc['specialization'] or 'Not Provided' }}</p>
+                </div>
+                <div>
+                  <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1">Hospital / Clinic</p>
+                  <p class="text-base font-semibold text-slate-800">{{ doc['hospital'] or 'Not Provided' }}</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="w-full lg:w-7/12 flex flex-col">
+             <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-4">
+               <h3 class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Uploaded Certificate</h3>
+               
+               {% if doc['certificate_file'] %}
+                 <a href="{{ url_for('serve_certificate', filename=doc['certificate_file']) }}" target="_blank" class="text-xs text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-1 transition bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-100">
+                    View Full Screen 
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                 </a>
+               {% endif %}
+             </div>
+             
+             <div class="flex-1 bg-slate-100 border border-slate-300 rounded-xl overflow-hidden min-h-[400px] lg:min-h-[500px] relative flex items-center justify-center shadow-inner">
+                {% if doc['certificate_file'] %}
+                   <iframe src="{{ url_for('serve_certificate', filename=doc['certificate_file']) }}" class="w-full h-full border-0 absolute inset-0 bg-white"></iframe>
+                {% else %}
+                   <div class="text-center p-6">
+                     <svg class="w-16 h-16 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                     <p class="text-slate-500 text-sm font-semibold">No certificate document was uploaded.</p>
+                   </div>
+                {% endif %}
+             </div>
+          </div>
+
+        </div>
+
+        <div class="bg-slate-50 px-8 py-5 border-t border-slate-200 flex items-center justify-end shrink-0 gap-4">
+          
+          <a href="{{ url_for('reject_doctor', id=doc['id']) }}" 
+             onclick="return confirm('Are you sure you want to reject and delete this doctor profile?');"
+             class="px-6 py-2.5 bg-white border border-red-200 text-red-500 text-sm font-bold rounded-xl hover:bg-red-50 transition shadow-sm flex items-center gap-2">
+             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+             Reject Request
+          </a>
+          
+          {% if doc['status'] != 'approved' %}
+          <a href="{{ url_for('approve_doctor', id=doc['id']) }}" 
+             class="px-8 py-2.5 bg-[#449d68] text-white text-sm font-bold rounded-xl hover:bg-[#388557] transition shadow-md flex items-center gap-2">
+             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+             Approve Doctor
+          </a>
+          {% endif %}
+          
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

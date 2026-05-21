@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioPredict – AI Heart Risk Prediction</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #0f172a;
+      color: #e2e8f0;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 80px;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 0 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: #ffffff;
+    }
+
+    .user-menu { position: relative; }
+
+    .account-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1;
+      padding: 10px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 60px;
+      background-color: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      min-width: 220px;
+      overflow: hidden;
+      z-index: 1001;
+    }
+
+    .dropdown button,
+    .dropdown a {
+      display: block;
+      width: 100%;
+      padding: 16px 24px;
+      text-decoration: none;
+      color: #cbd5e1;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .dropdown button:hover,
+    .dropdown a:hover {
+      background-color: rgba(99, 102, 241, 0.8);
+      color: #ffffff;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding-top: 110px;
+      padding-left: 4rem;
+      padding-right: 4rem;
+      background:
+        linear-gradient(to right, #0f172a 45%, rgba(15, 23, 42, 0) 100%),
+        url("{{ url_for('static', filename='images/Gemini_Generated_Image_b53p0ib53p0ib53p.png') }}");
+      background-repeat: no-repeat;
+      background-position: 90% center;
+      background-size: auto 85%;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-text {
+      max-width: 650px;
+    }
+
+    .tagline-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 30px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-text h1 {
+      font-size: 4.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .hero-text h1 span {
+  background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+    .hero-text p {
+      font-size: 1.25rem;
+      color: #94a3b8;
+      margin: 2rem 0 3rem;
+    }
+
+    .btn-cta {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">CardioPredict</div>
+
+  <div class="user-menu">
+    <button class="account-btn" onclick="toggleRoleMenu()">
+      Account Access
+    </button>
+
+    <div class="dropdown" id="roleMenu">
+      <button onclick="showDoctorMenu()">Doctor</button>
+      <button onclick="showPatientMenu()">Patient</button>
+    </div>
+
+    <div class="dropdown" id="doctorMenu">
+      <a href="{{ url_for('doctorlogin') }}">Doctor Login</a>
+    </div>
+
+    <div class="dropdown" id="patientMenu">
+      <a href="{{ url_for('patientlogin') }}">Patient Login</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="tagline-pill">Be Heart Healthy</div>
+    <h1>
+      AI-powered <span>Heart Risk</span><br>
+      Prediction Platform
+    </h1>
+    <p>
+      Analyze retinal images to assess cardiovascular disease risk
+      securely and accurately.
+    </p>
+    <a href="{{ url_for('doctorlogin') }}" class="btn-cta">Get Started</a>
+  </div>
+</section>
+
+<script>
+  function hideAllMenus() {
+    roleMenu.style.display = "none";
+    doctorMenu.style.display = "none";
+    patientMenu.style.display = "none";
+  }
+
+  function toggleRoleMenu() {
+    hideAllMenus();
+    roleMenu.style.display = "block";
+  }
+
+  function showDoctorMenu() {
+    hideAllMenus();
+    doctorMenu.style.display = "block";
+  }
+
+  function showPatientMenu() {
+    hideAllMenus();
+    patientMenu.style.display = "block";
+  }
+
+  // Hide menus immediately when the page loads to block the CSS hover conflict
+  window.onload = hideAllMenus;
+
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".user-menu")) hideAllMenus();
+  });
+</script>
+
+</body>
+</html>

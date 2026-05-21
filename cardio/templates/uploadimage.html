@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Retinal Scan - CardioPredict</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Poppins', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-600 font-sans h-screen flex overflow-hidden selection:bg-indigo-100 selection:text-indigo-700">
+
+  <aside class="w-64 bg-white border-r border-slate-200 flex flex-col z-20 shadow-sm shrink-0">
+    <div class="h-20 flex items-center px-8 border-b border-slate-100">
+      <a href="{{ url_for('home') }}" class="font-bold text-xl text-slate-800 tracking-tight flex items-center gap-2">
+        <div class="w-2 h-8 bg-indigo-600 rounded-full"></div>
+        CardioPredict
+      </a>
+    </div>
+
+    <nav class="flex-1 px-4 py-6 space-y-2">
+      <a href="{{ url_for('doctordashboard') }}" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 rounded-xl transition-colors font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+        Dashboard
+      </a>
+      
+      <a href="{{ url_for('patientregister') }}" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 rounded-xl transition-colors font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+        Register Patient
+      </a>
+      
+      <a href="{{ url_for('uploadimage') }}" class="flex items-center gap-3 px-4 py-3 bg-indigo-50 text-indigo-700 rounded-xl border border-indigo-100 font-semibold shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+        Upload Scan
+      </a>
+      
+      <a href="{{ url_for('doctorhistory') }}" class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 rounded-xl transition-colors font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+        History & Logs
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-slate-100">
+      <a href="{{ url_for('doctorprofile') }}" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 hover:bg-slate-100 transition">
+        <div class="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-500/20 shrink-0">
+          {{ doctor_name[0] if doctor_name else 'D' }}
+        </div>
+        <div class="flex-1 overflow-hidden">
+          <h4 class="text-sm font-bold text-slate-800 truncate">Dr. {{ doctor_name | default('Doctor', true) }}</h4>
+          <p class="text-xs text-slate-500 truncate">{{ doctor_email | default('Specialist', true) }}</p>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col relative overflow-hidden bg-slate-50/50">
+    
+    <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-8 z-10 shrink-0">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-800">Diagnostic Input</h1>
+        <p class="text-sm text-slate-500">Initialize AI evaluation for retinal fundus scans.</p>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <div class="px-4 py-2 bg-slate-50 rounded-lg border border-slate-200 text-sm text-slate-600 font-medium">
+          <span id="currentDate"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 overflow-y-auto no-scrollbar p-8 flex justify-center items-start">
+      <div class="w-full max-w-3xl bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col mt-2">
+        
+        <div class="px-8 py-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+          <h3 class="font-semibold text-slate-800 text-lg">Scan Upload</h3>
+          <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">Secure Connection</span>
+        </div>
+
+        <div class="p-8">
+          <form onsubmit="submitImage(event)" class="space-y-6">
+
+            <div class="grid grid-cols-1 gap-8">
+              
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Patient Record</label>
+                <div class="relative">
+                  <select name="patient_id" id="patientId" required onchange="checkFormValidity()"
+                          class="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-sm text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all appearance-none cursor-pointer shadow-sm">
+                    <option value="" disabled selected>Select patient...</option>
+                    {% if patients %}
+                      {% for patient in patients %}
+                        <option value="{{ patient['patient_id'] }}">
+                          {{ patient['patient_id'] }} &nbsp;&mdash;&nbsp; {{ patient['first_name'] }} {{ patient['last_name'] }}
+                        </option>
+                      {% endfor %}
+                    {% else %}
+                      <option value="" disabled>No active patients found.</option>
+                    {% endif %}
+                  </select>
+                  <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-slate-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">Medical Image File</label>
+                
+                <div id="dropZone" class="relative group cursor-pointer w-full border-2 border-dashed border-slate-300 rounded-xl bg-slate-50 hover:bg-indigo-50 hover:border-indigo-400 transition-all duration-200 flex flex-col items-center justify-center overflow-hidden py-10 px-6">
+                  <div class="w-12 h-12 bg-white border border-slate-100 rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm text-slate-500 group-hover:text-indigo-600 group-hover:scale-110 transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-700">Click or drag image to upload</p>
+                  <p class="text-xs text-slate-500 mt-1">JPG or PNG</p>
+                  <input type="file" name="image" accept="image/jpeg, image/png, image/jpg" id="fileInput" class="hidden">
+                </div>
+
+                <div id="filePreviewContainer" class="hidden bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between mt-2">
+                  <div class="flex items-center gap-4 overflow-hidden">
+                    <div class="w-14 h-14 rounded-lg bg-slate-100 border border-slate-200 overflow-hidden shrink-0">
+                      <img id="previewThumbnail" class="w-full h-full object-cover">
+                    </div>
+                    <div class="min-w-0">
+                      <p id="fileNameDisplay" class="text-sm font-bold text-slate-800 truncate"></p>
+                      <p id="fileSizeDisplay" class="text-xs text-slate-500 font-medium"></p>
+                    </div>
+                  </div>
+                  <button type="button" onclick="removeFile()" class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors shrink-0" title="Remove File">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="pt-6 border-t border-slate-100 flex justify-end gap-3 mt-8">
+              <button type="button" onclick="window.location.reload()" class="px-6 py-2.5 text-sm font-medium text-slate-600 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors">
+                Clear
+              </button>
+              <button type="submit" id="submitBtn" disabled class="px-8 py-2.5 text-sm font-medium text-slate-500 bg-slate-200 rounded-lg cursor-not-allowed transition-colors flex items-center gap-2">
+                Analyze Scan
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // System Date
+    const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', dateOptions);
+
+    function logout() {
+      if (confirm("Are you sure you want to log out of the clinical portal?")) {
+        window.location.href = "{{ url_for('logout') }}";
+      }
+    }
+
+    // --- UPLOAD LOGIC ---
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    const filePreviewContainer = document.getElementById("filePreviewContainer");
+    const previewThumbnail = document.getElementById("previewThumbnail");
+    const fileNameDisplay = document.getElementById("fileNameDisplay");
+    const fileSizeDisplay = document.getElementById("fileSizeDisplay");
+    const patientIdInput = document.getElementById("patientId");
+    const submitBtn = document.getElementById("submitBtn");
+
+    let currentFile = null;
+
+    dropZone.addEventListener("click", () => fileInput.click());
+
+    // Drag and Drop styling
+    dropZone.addEventListener("dragover", e => {
+      e.preventDefault();
+      dropZone.classList.add("border-indigo-400", "bg-indigo-50");
+    });
+    dropZone.addEventListener("dragleave", () => {
+      dropZone.classList.remove("border-indigo-400", "bg-indigo-50");
+    });
+    dropZone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropZone.classList.remove("border-indigo-400", "bg-indigo-50");
+      if (e.dataTransfer.files.length) {
+        handleFileSelection(e.dataTransfer.files[0]);
+      }
+    });
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files.length) {
+        handleFileSelection(fileInput.files[0]);
+      }
+    });
+
+    function handleFileSelection(file) {
+      if (!file || !file.type.startsWith("image/")) {
+        alert("Invalid file type. Please upload a JPG or PNG image.");
+        return;
+      }
+
+      currentFile = file;
+      
+      const reader = new FileReader();
+      reader.onload = () => {
+        previewThumbnail.src = reader.result;
+        fileNameDisplay.textContent = file.name;
+        fileSizeDisplay.textContent = formatBytes(file.size);
+        
+        dropZone.classList.add("hidden");
+        filePreviewContainer.classList.remove("hidden");
+        
+        checkFormValidity();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeFile() {
+      currentFile = null;
+      fileInput.value = ""; 
+      dropZone.classList.remove("hidden");
+      filePreviewContainer.classList.add("hidden");
+      checkFormValidity();
+    }
+
+    function formatBytes(bytes, decimals = 2) {
+      if (!+bytes) return '0 Bytes';
+      const k = 1024;
+      const dm = decimals < 0 ? 0 : decimals;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`;
+    }
+
+    // Smart Validation: Enable button only when both inputs exist
+    function checkFormValidity() {
+      if (patientIdInput.value !== "" && currentFile !== null) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("bg-slate-200", "text-slate-500", "cursor-not-allowed");
+        submitBtn.classList.add("bg-indigo-600", "hover:bg-indigo-700", "text-white", "shadow-sm");
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.classList.add("bg-slate-200", "text-slate-500", "cursor-not-allowed");
+        submitBtn.classList.remove("bg-indigo-600", "hover:bg-indigo-700", "text-white", "shadow-sm");
+      }
+    }
+
+    async function submitImage(event) {
+      event.preventDefault();
+      if (!currentFile || !patientIdInput.value) return;
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add("opacity-75", "cursor-wait");
+      submitBtn.innerHTML = `
+        <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        Processing...
+      `;
+
+      const formData = new FormData();
+      formData.append("image", currentFile);
+      formData.append("patient_id", patientIdInput.value);
+
+      try {
+        const response = await fetch("/predict", {
+          method: "POST",
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.status === "success") {
+          window.location.href = `/diagnosisresult/${result.record_id}`;
+        } else {
+          alert("Diagnostic Error: " + result.message);
+          resetSubmitButton();
+        }
+      } catch (error) {
+        alert("Communication Error: Unable to reach the diagnostic server.");
+        resetSubmitButton();
+      }
+    }
+
+    function resetSubmitButton() {
+      checkFormValidity();
+      submitBtn.classList.remove("opacity-75", "cursor-wait");
+      submitBtn.innerHTML = "Analyze Scan";
+    }
+  </script>
+
+</body>
+</html>

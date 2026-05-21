@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - CardioPredict</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col font-sans">
+
+  <header class="fixed top-0 left-0 w-full h-20 z-50 px-8 flex items-center justify-between bg-white/80 backdrop-blur-sm border-b border-slate-200">
+    <a href="{{ url_for('home') }}" class="font-bold text-2xl text-slate-800 hover:text-indigo-600 transition-colors">
+      CardioPredict
+    </a>
+  </header>
+
+  <div class="flex-grow flex items-center justify-center p-6 pt-24">
+    
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-10 border border-slate-100">
+        
+        <span class="inline-block py-1 px-3 rounded-full bg-red-50 text-red-500 text-[10px] font-bold tracking-wider uppercase mb-4 border border-red-100">
+            Restricted Access
+        </span>
+
+        <h2 class="text-2xl font-bold text-slate-800 mb-2">Admin Portal</h2>
+        <p class="text-slate-500 text-sm mb-6">
+            Authorized administrators only.
+        </p>
+
+        <form action="{{ url_for('adminlogin') }}" method="POST" class="space-y-5">
+          
+          <div>
+            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Username</label>
+            <input type="text" name="username" required
+                   class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-500/10 outline-none transition">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Password</label>
+            <div class="relative">
+              <input type="password" name="password" id="passwordInput" required
+                     class="w-full pl-4 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-500/10 outline-none transition">
+              
+              <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-800 transition-colors focus:outline-none">
+                <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          {% if error %}
+          <div class="p-3 bg-red-50 text-red-500 text-xs font-bold rounded-lg text-center border border-red-100">
+              {{ error }}
+          </div>
+          {% endif %}
+
+          <button type="submit"
+                  class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 mt-2">
+            Login as Admin
+          </button>
+
+        </form>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('passwordInput');
+      const icon = document.getElementById('eyeIcon');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        // Switch to Eye-off icon
+        icon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+        `;
+      } else {
+        input.type = 'password';
+        // Switch back to normal Eye icon
+        icon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>
