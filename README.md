@@ -318,9 +318,12 @@ This project is developed for academic/research purposes.
 
 ---
 
-## 👤 Author
+## 👥 Project Team
 
-**Mohammed Lahan**
+- **Mohammed Lahan**
+- **Abin Mohammed**
+- **Arysree Nellithodi**
+- **Naseem Sabah**
 
 ---
 
